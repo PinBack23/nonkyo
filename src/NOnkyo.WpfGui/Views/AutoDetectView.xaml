@@ -5,6 +5,7 @@
         xmlns:vm="clr-namespace:NOnkyo.WpfGui.ViewModels"
         xmlns:properties="clr-namespace:NOnkyo.WpfGui.AttachedProperty"
         properties:CloseDialog.DialogResult="{Binding IsDialogClose}"
+        Style="{StaticResource NOnkyoWindow}"
         Title="Scanning for Receiver" Height="300" Width="300" ShowIconOnTitleBar="False" WindowStartupLocation="CenterScreen" ShowMinButton="False" ShowMaxRestoreButton="False" ShowCloseButton="False" ResizeMode="NoResize" >
 
     <Window.Resources>
@@ -26,7 +27,7 @@
 
     <DockPanel LastChildFill="True">
         <StackPanel  x:Name="staPrgBar" Visibility="Hidden" DockPanel.Dock="Bottom">
-            <Controls:ProgressIndicator x:Name="prgSearch" ProgressColour="White"
+            <Controls:MetroProgressBar x:Name="prgSearch" IsIndeterminate="True" Foreground="White"
                                     Margin="10" Height="6"/>
 
         </StackPanel>

@@ -3,13 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using NOnkyo.ISCP;
 using NOnkyo.ISCP.Models;
 
 namespace NOnkyo.Web.Controller
 {
-    public class InputSelectorController : ApiController
+    [ApiController]
+    [Route("api/[controller]/[action]")]
+    public class InputSelectorController : ControllerBase
     {
         [HttpGet]
         public string GetState()
@@ -36,7 +39,7 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult Set([FromUri] string selector)
+        public IActionResult Set([FromQuery, BindRequired] string selector)
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             EInputSelector leInputSelector = selector.ToEnum<EInputSelector>();
@@ -45,7 +48,7 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult SetEnum([FromUri] EInputSelector selector)
+        public IActionResult SetEnum([FromQuery, BindRequired] EInputSelector selector)
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             loConnection.SendCommand(ISCP.Command.InputSelector.Chose(selector, loConnection.CurrentDevice));

@@ -38,9 +38,9 @@ namespace NOnkyo.Test
         public void EListeningModeTest()
         {
             EListeningMode le = EListeningMode.DIRECT;
-            Assert.AreEqual(le.ToString(), le.ToDescription());
+            Assert.AreEqual("Direct", le.ToDescription());
             le = EListeningMode.ACTION;
-            Assert.AreEqual("ACTION Game-Action", le.ToDescription());
+            Assert.AreEqual("Action", le.ToDescription());
         }
 
         [TestMethod]

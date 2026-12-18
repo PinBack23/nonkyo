@@ -4,11 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace NOnkyo.Web.Controller
 {
-    public class VolumeController : ApiController
+    [ApiController]
+    [Route("api/[controller]/[action]")]
+    public class VolumeController : ControllerBase
     {
 
         [HttpGet]
@@ -24,7 +27,7 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult SetVolumeUp()
+        public IActionResult SetVolumeUp()
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             loConnection.SendCommand(ISCP.Command.MasterVolume.UpCommand());
@@ -32,7 +35,7 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult SetVolumeDown()
+        public IActionResult SetVolumeDown()
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             loConnection.SendCommand(ISCP.Command.MasterVolume.DownCommand());
@@ -40,7 +43,7 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult SetVolume([FromUri] int volume)
+        public IActionResult SetVolume([FromQuery, BindRequired] int volume)
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             loConnection.SendCommand(ISCP.Command.MasterVolume.SetLevel(volume, loConnection.CurrentDevice));

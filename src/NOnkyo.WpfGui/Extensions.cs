@@ -68,7 +68,7 @@ namespace NOnkyo.WpfGui
 
         public static DateTime FileTimestamp(this Assembly value)
         {
-            FileInfo loFileInfo = new FileInfo(value.Location);
+            FileInfo loFileInfo = new FileInfo(Environment.ProcessPath);
             return loFileInfo.LastWriteTime;
         }
 

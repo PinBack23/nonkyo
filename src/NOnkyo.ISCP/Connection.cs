@@ -215,7 +215,7 @@ namespace NOnkyo.ISCP
                     }
                     catch (Exception exp)
                     {
-                        Logger.Log(NLog.LogLevel.Error, "Unhandled Exception in Messagelistener", exp);
+                        Logger.Log(NLog.LogLevel.Error, exp, "Unhandled Exception in Messagelistener");
                     }
                     Thread.Sleep(100);
                 }

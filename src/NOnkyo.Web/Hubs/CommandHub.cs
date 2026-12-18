@@ -1,16 +1,11 @@
-﻿using Microsoft.AspNet.SignalR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using Microsoft.AspNetCore.SignalR;
 
 namespace NOnkyo.Web.Hubs
 {
+    /// <summary>
+    /// Meldet Zustandsaenderungen des Receivers an die Browser (siehe RESTServer.Connection_MessageReceived).
+    /// </summary>
     public class CommandHub : Hub
     {
-        public string GetMessage()
-        {
-            return "Hallo Welt";
-        }
     }
 }

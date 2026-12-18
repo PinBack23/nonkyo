@@ -178,6 +178,7 @@ namespace NOnkyo.WpfGui.ViewModels
         private ERepeatStatus meRepeatStatus;
         private EShuffleStatus meShuffleStatus;
         private Byte[] moAlbumImage;
+        private int mnAlbumImageRequest;
         private bool? mbIsPowerOn = null;
         private bool mbShowSearching = false;
         private Dictionary<string, AudioPreset> moAudioPresets = new Dictionary<string, AudioPreset>();
@@ -1703,11 +1704,12 @@ namespace NOnkyo.WpfGui.ViewModels
                         ContainerAccessor.Container.Resolve<IRESTServer>().StartServer(Properties.Settings.Default.StartServerOnlyLocal, Int32.Parse(Properties.Settings.Default.ServerPort));
                     }
                 }
-                catch (Exception)
+                catch (Exception exp)
                 {
                     Properties.Settings.Default.StartServerOnStartup = false;
                     Properties.Settings.Default.Save();
-                    throw;
+                    //Ohne Server bleibt die Fernbedienung benutzbar
+                    this.ConnectState += " (Server not started: {0})".FormatWith(exp.Message);
                 }
             }
             else
@@ -1825,6 +1827,7 @@ namespace NOnkyo.WpfGui.ViewModels
                 this.NetTimeInfo =
                 this.NetTrackInfo = string.Empty;
 
+            this.mnAlbumImageRequest++;
             this.AlbumImage = null;
             this.GetCommand<ISCP.Command.NetAlbumName>().Clear();
             this.GetCommand<ISCP.Command.NLT>().Clear();
@@ -1859,6 +1862,10 @@ namespace NOnkyo.WpfGui.ViewModels
                     this.moConnection.SendCommand(ISCP.Command.NetTrackInfo.State);
                 else
                     this.UpdateNetTrackInfo(this.GetCommand<ISCP.Command.NetTrackInfo>());
+
+                var loNetJacketArtCommand = this.GetCommand<ISCP.Command.NetJacketArt>();
+                if (!loNetJacketArtCommand.IsReady && loNetJacketArtCommand.ImageUrl.IsEmpty())
+                    this.moConnection.SendCommand(ISCP.Command.NetJacketArt.State);
             }
             finally
             {
@@ -1884,10 +1891,36 @@ namespace NOnkyo.WpfGui.ViewModels
 
         private void UpdateNetJacketArt(ISCP.Command.NetJacketArt poCommand)
         {
+            //Ein noch laufender Download gehoert zum vorherigen Titel
+            this.mnAlbumImageRequest++;
+
             if (poCommand.IsReady)
                 this.AlbumImage = poCommand.Album;
+            else if (poCommand.ImageUrl.IsNotEmpty())
+                this.LoadAlbumImage(poCommand.ImageUrl);
             else
                 this.AlbumImage = null;
+        }
+
+        private async void LoadAlbumImage(string psImageUrl)
+        {
+            int lnRequest = this.mnAlbumImageRequest;
+            byte[] loImage = null;
+            try
+            {
+                loImage = await ISCP.AlbumImageLoader.LoadAsync(psImageUrl, this.CurrentDevice);
+            }
+            catch (Exception exp)
+            {
+                NLog.LogManager.GetCurrentClassLogger().Warn(exp, "Load album image");
+            }
+
+            if (lnRequest != this.mnAlbumImageRequest)
+                return;
+
+            //Der Receiver sendet den Link mehrfach, dasselbe Bild nicht neu einblenden
+            if (loImage == null || this.AlbumImage == null || !loImage.SequenceEqual(this.AlbumImage))
+                this.AlbumImage = loImage;
         }
 
         private T GetCommand<T>() where T : ISCP.Command.CommandBase

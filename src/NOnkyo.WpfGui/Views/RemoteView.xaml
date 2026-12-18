@@ -2,14 +2,14 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:Controls="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
         xmlns:vm="clr-namespace:NOnkyo.WpfGui.ViewModels"
         xmlns:properties="clr-namespace:NOnkyo.WpfGui.AttachedProperty"
         xmlns:my="clr-namespace:NOnkyo.WpfGui.Views"
         xmlns:conv="clr-namespace:NOnkyo.WpfGui.Converter"
         properties:CloseDialog.DialogResult="{Binding IsDialogClose}"
         Closed="Window_Closed"
-        Title="Remote-Control" Height="650" Width="550" ShowIconOnTitleBar="True" WindowStartupLocation="CenterScreen" >
+        Style="{StaticResource NOnkyoWindow}"
+        Title="Remote-Control" Height="670" Width="550" ShowIconOnTitleBar="True" WindowStartupLocation="CenterScreen" >
 
     <Window.Resources>
         <Storyboard x:Key="AlbumImageStoryboard">
@@ -39,7 +39,8 @@
     </Window.DataContext>
 
     <Controls:MetroWindow.Flyouts>
-        <Controls:Flyout x:Name="ReceiverFlyout" Header="Receiver" Background="#9f000000" Position="Right" >
+        <Controls:FlyoutsControl>
+        <Controls:Flyout x:Name="ReceiverFlyout" Header="Receiver" Background="{StaticResource FlyoutBackground}" Position="Right" >
             <StackPanel Orientation="Vertical">
                 <StackPanel.Resources>
                     <Style TargetType="Button" BasedOn="{StaticResource StandardButton}">
@@ -122,7 +123,7 @@
 
                 <TextBlock Margin="0,10,0,0" Text="Input Selectors (Direct)" HorizontalAlignment="Center"/>
                 <Separator />
-                <ComboBox x:Name="cboInputSelectors" Margin="3,0" Background="#02FFFFFF" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" 
+                <ComboBox x:Name="cboInputSelectors" Margin="3,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" 
                     ItemsSource="{Binding Path=InputSelectorItems}" DisplayMemberPath="DisplayName" SelectedValuePath="Value" SelectedValue="{Binding Path=CurrentInputSelectorCboEntry}" />
 
                 <TextBlock Margin="0,10,0,0" Text="Listening Mode" HorizontalAlignment="Center"/>
@@ -135,11 +136,11 @@
 
                 <TextBlock Margin="0,10,0,0" Text="Listening Mode (Direct)" HorizontalAlignment="Center"/>
                 <Separator />
-                <ComboBox x:Name="cboListeningMode" Margin="3,0" Background="#02FFFFFF" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" 
+                <ComboBox x:Name="cboListeningMode" Margin="3,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" 
                     ItemsSource="{Binding Path=ListeningModeItems}" DisplayMemberPath="DisplayName" SelectedValuePath="Value" SelectedValue="{Binding Path=CurrentListeningModeCboEntry}" />
             </StackPanel>
         </Controls:Flyout>
-        <Controls:Flyout x:Name="SettingsFlyout" Header="Settings" Background="#9f000000" Position="Left" >
+        <Controls:Flyout x:Name="SettingsFlyout" Header="Settings" Background="{StaticResource FlyoutBackground}" Position="Left" >
             <StackPanel>
                 <StackPanel.Resources>
                     <Style TargetType="Button" BasedOn="{StaticResource MetroCircleButtonStyle}">
@@ -214,6 +215,7 @@
                 <Button Margin="10" Content="Change" Style="{DynamicResource SquareButtonStyle}" Command="{Binding Path=DimmerChangeCommand}"/>
             </StackPanel>
         </Controls:Flyout>
+        </Controls:FlyoutsControl>
     </Controls:MetroWindow.Flyouts>
 
     <DockPanel LastChildFill="True">
@@ -241,7 +243,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Power" HorizontalAlignment="Center"/>
+                <Label Content="Power" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel>
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -254,7 +256,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Home" HorizontalAlignment="Center"/>
+                <Label Content="Home" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel>
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -267,7 +269,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Receiver" HorizontalAlignment="Center"/>
+                <Label Content="Receiver" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel>
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -280,7 +282,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Settings" HorizontalAlignment="Center"/>
+                <Label Content="Settings" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel>
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -293,7 +295,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Rescan" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                <Label Content="Rescan" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel Visibility="{Binding Path=ShowSendDebugCommand, Converter={StaticResource boolToVis}}">
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -306,7 +308,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Send Command" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                <Label Content="Send Command" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel>
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -319,7 +321,7 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="Server" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                <Label Content="Server" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
             <StackPanel>
                 <Button Style="{DynamicResource MetroCircleButtonStyle}"
@@ -332,12 +334,12 @@
                         </Rectangle.Fill>
                     </Rectangle>
                 </Button>
-                <Label Content="About" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                <Label Content="About" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
         </StackPanel>
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="227" />
+                <RowDefinition Height="240" />
                 <RowDefinition Height="5" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
@@ -352,7 +354,7 @@
                     </StackPanel.Resources>
                     <StackPanel>
                         <TextBlock Margin="0,2,0,2" Text="Volume" HorizontalAlignment="Center"/>
-                        <TextBlock Margin="0,2,0,2" Text="{Binding Path=CurrentVolume, StringFormat='\{0:000}'}" HorizontalAlignment="Center" FontFamily="Arial Black"/>
+                        <TextBlock Margin="0,2,0,2" Text="{Binding Path=CurrentVolume, StringFormat='\{0:000}'}" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
                         <Separator />
                         <Button Content="Up" Command="{Binding VolumeUpCommand}"/>
                         <Button Content="Down" Command="{Binding VolumeDownCommand}"/>
@@ -368,7 +370,7 @@
                     </StackPanel>
                     <StackPanel>
                         <TextBlock Margin="0,2,0,2" Text="Preset" HorizontalAlignment="Center"/>
-                        <TextBlock Margin="0,2,0,2" Text="{Binding Path=CurrentAudioPreset}" HorizontalAlignment="Center" FontFamily="Arial Black"/>
+                        <TextBlock Margin="0,2,0,2" Text="{Binding Path=CurrentAudioPreset}" HorizontalAlignment="Center" FontSize="14" FontWeight="SemiBold"/>
                         <Separator />
                         <Button Content="1" Command="{Binding AudioPresetChangeCommand}" CommandParameter="Set1"/>
                         <Button Content="2" Command="{Binding AudioPresetChangeCommand}" CommandParameter="Set2"/>
@@ -388,8 +390,8 @@
                 <Border Margin="0,2,3,0" Style="{StaticResource ContentBorder}">
                     <Border.Resources>
                         <Style TargetType="TextBlock">
-                            <Setter Property="FontSize" Value="10" />
-                            <Setter Property="FontWeight"  Value="Heavy"/>
+                            <Setter Property="FontSize" Value="11" />
+                            <Setter Property="FontWeight" Value="SemiBold"/>
                         </Style>
                     </Border.Resources>
 
@@ -468,26 +470,6 @@
                             </StackPanel>
                         </StackPanel>
                         <Border Margin="5" Style="{StaticResource ContentBorder}" Visibility="{Binding Path=ShowNetItems, Converter={StaticResource boolToVis}}">
-                            <Border.Resources>
-                                <Style TargetType="DataGrid">
-                                    <Setter Property="CellStyle">
-                                        <Setter.Value>
-                                            <Style TargetType="DataGridCell">
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsSelected" Value="True">
-                                                        <Setter Property="Background">
-                                                            <Setter.Value>
-                                                                <SolidColorBrush Color="{DynamicResource AccentColor2}" />
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                        <Setter Property="BorderBrush" Value="#FF143c65" />
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </Border.Resources>
                             <DockPanel LastChildFill="True">
                                 <DockPanel DockPanel.Dock="Right">
                                     <Button DockPanel.Dock="Top" Style="{DynamicResource MetroCircleButtonStyle}"
@@ -515,7 +497,7 @@
                                         </Rectangle>
                                     </Button>
                                 </DockPanel>
-                                <DataGrid AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="None" Background="Transparent" BorderThickness="0"
+                                <DataGrid Style="{StaticResource TrackList}" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="None"
                               SelectionMode="Single"
                               ItemsSource="{Binding NetItemList}"  
                               SelectedItem="{Binding SelectedNetItem}"
@@ -568,6 +550,7 @@
                     <Style TargetType="{x:Type TabItem}">
                         <Style.Setters>
                             <Setter Property="Visibility" Value="Collapsed" />
+                            <Setter Property="Foreground" Value="{StaticResource Foreground}" />
                         </Style.Setters>
                     </Style>
                 </TabControl.ItemContainerStyle>

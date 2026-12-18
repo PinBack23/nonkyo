@@ -14,19 +14,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UnitTest", "UnitTest", "{B6606B45-13EB-43D3-8E4C-9D0F5152147A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NOnkyo.Test", "src\NOnkyo.Test\NOnkyo.Test.csproj", "{A4B67192-10BA-45D5-A04F-6934DAF0F0BE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NOnkyo.Test", "src\NOnkyo.Test\NOnkyo.Test.csproj", "{A4B67192-10BA-45D5-A04F-6934DAF0F0BE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NOnkyo.ISCP", "src\NOnkyo.ISCP\NOnkyo.ISCP.csproj", "{E9D7E4F2-C088-4EBD-B94F-AF660B4A0ED3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NOnkyo.ISCP", "src\NOnkyo.ISCP\NOnkyo.ISCP.csproj", "{E9D7E4F2-C088-4EBD-B94F-AF660B4A0ED3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NOnkyo.WpfGui", "src\NOnkyo.WpfGui\NOnkyo.WpfGui.csproj", "{D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NOnkyo.WpfGui", "src\NOnkyo.WpfGui\NOnkyo.WpfGui.csproj", "{D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29}"
 EndProject
-Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "NOnkyo.WpfGui.Setup", "src\NOnkyo.WpfGui.Setup\NOnkyo.WpfGui.Setup.wixproj", "{864FF466-D045-4661-83B3-DBB521D67ED4}"
-	ProjectSection(ProjectDependencies) = postProject
-		{D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29} = {D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29}
-		{E9D7E4F2-C088-4EBD-B94F-AF660B4A0ED3} = {E9D7E4F2-C088-4EBD-B94F-AF660B4A0ED3}
-	EndProjectSection
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NOnkyo.Web", "src\NOnkyo.Web\NOnkyo.Web.csproj", "{C5E0F9DF-14F0-4583-9E4F-0383EDA084DA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NOnkyo.Web", "src\NOnkyo.Web\NOnkyo.Web.csproj", "{C5E0F9DF-14F0-4583-9E4F-0383EDA084DA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -70,15 +64,6 @@ Global
 		{D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29}.Release|x86.ActiveCfg = Release|x86
 		{D48E9822-10D3-4BC4-BC34-2C9A5AF9BD29}.Release|x86.Build.0 = Release|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Debug|Any CPU.ActiveCfg = Debug|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Debug|Mixed Platforms.ActiveCfg = Debug|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Debug|x86.ActiveCfg = Debug|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Debug|x86.Build.0 = Debug|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Release|Any CPU.ActiveCfg = Release|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Release|Mixed Platforms.ActiveCfg = Release|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Release|Mixed Platforms.Build.0 = Release|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Release|x86.ActiveCfg = Release|x86
-		{864FF466-D045-4661-83B3-DBB521D67ED4}.Release|x86.Build.0 = Release|x86
 		{C5E0F9DF-14F0-4583-9E4F-0383EDA084DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C5E0F9DF-14F0-4583-9E4F-0383EDA084DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C5E0F9DF-14F0-4583-9E4F-0383EDA084DA}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU

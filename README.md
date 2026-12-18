@@ -1,5 +1,5 @@
 # NOnkyo
-**Version > 0.13 NET Framework 4.5 needed**
+**Windows 10/11 (64 bit), no installation needed: unzip the package and start `NOnkyo.WpfGui.exe`**
 This is a library and a GUI to communicate with Onkyo AV receivers over the network.
 
 The library uses eISCP (Integra Serial Control Protocol over Ethernet) to control the receivers over an ethernet network connection.
@@ -22,11 +22,18 @@ The library uses eISCP (Integra Serial Control Protocol over Ethernet) to contro
 * Universal port commands
 * CD / DVD Player commands
 ## Detail
-The Application is build with Visual Studio 2012 (VS 2010 Solution) and target .NET Framework 4.5.
-Logging is performed via [NLog](http://nlog.codeplex.com/). By Default there is no logging configuration file defined.
+The application targets .NET 10. To build it you need the .NET 10 SDK.
+
+Create the portable package (contains .NET) in `bin\Portable`:
+```
+dotnet publish src\NOnkyo.WpfGui -p:PublishProfile=Portable
+```
+To update, unzip the new version. The audio presets are kept, the connection and server settings have to be entered again after a version or folder change.
+
+Logging is performed via [NLog](https://nlog-project.org/). By Default there is no logging configuration file defined.
 To enable logging copy a NLog.config file to the Exe Folder.
-I use [LightCore](http://lightcore.ch) as IoC container. There is a command line arguments "FAKE" which init the IoC container with Fake classes.
-The GUI is a WPF-Application (my very first) and is designed with [MahApps.Metro](http://mahapps.com/MahApps.Metro).
+[Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/dotnet/core/extensions/dependency-injection) is used as IoC container. There is a command line argument "FAKE" which init the IoC container with Fake classes.
+The GUI is a WPF-Application (my very first) and is designed with [MahApps.Metro](https://mahapps.com).
 ## Remarks
 The project is only tested with **Onkyo TX-NR509** receiver.
 Users have reported that the program also works with following receivers:

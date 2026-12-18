@@ -4,6 +4,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:NOnkyo.WpfGui.ViewModels"
         xmlns:properties="clr-namespace:NOnkyo.WpfGui.AttachedProperty"
+        Style="{StaticResource NOnkyoWindow}"
         Title="REST-Server" Height="300" Width="480" ShowIconOnTitleBar="false" ShowInTaskbar="false" ShowMinButton="false" ShowMaxRestoreButton="False">
 
     <Window.DataContext>
@@ -12,7 +13,7 @@
 
     <DockPanel Margin="4" LastChildFill="True">
         <StackPanel DockPanel.Dock="Top">
-            <CheckBox Margin="3,6,3,3" IsChecked="{Binding StartOnlyLocal}">Start server only on localhost (if no you need admin privileges)</CheckBox>
+            <CheckBox Margin="3,6,3,3" IsChecked="{Binding StartOnlyLocal}">Start server only on localhost (otherwise reachable from your network)</CheckBox>
             <CheckBox Margin="3,6,3,3" IsChecked="{Binding StartServerOnStartup}">Start server on startup</CheckBox>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Server-Port:"/>

@@ -2,12 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace NOnkyo.Web.Controller
 {
-    public class AudioMutingController : ApiController
+    [ApiController]
+    [Route("api/[controller]/[action]")]
+    public class AudioMutingController : ControllerBase
     {
         [HttpGet]
         public bool GetState()
@@ -16,7 +18,7 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult MuteOn()
+        public IActionResult MuteOn()
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             loConnection.SendCommand(ISCP.Command.AudioMuting.Chose(true, loConnection.CurrentDevice));
@@ -24,11 +26,11 @@ namespace NOnkyo.Web.Controller
         }
 
         [HttpGet]
-        public IHttpActionResult MuteOff()
+        public IActionResult MuteOff()
         {
             var loConnection = ContainerAccessor.Container.Resolve<IConnection>();
             loConnection.SendCommand(ISCP.Command.AudioMuting.Chose(false, loConnection.CurrentDevice));
             return Ok();
         }
     }
-}
+}

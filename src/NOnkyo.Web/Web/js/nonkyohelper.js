@@ -75,31 +75,30 @@ var nonkyohelper = (function () {
         loItem.click();
     };
 
+    // Eine gemeinsame Verbindung fuer alle Controller
+    var loHubConnection;
+
     var loStartSignalR = function ($rootscope) {
-        var loCommandHub = $.connection.commandHub;
+        if (loHubConnection) {
+            return;
+        }
 
-        $.connection.hub.logging = true;
+        loHubConnection = new signalR.HubConnectionBuilder()
+            .withUrl("/commandHub")
+            .withAutomaticReconnect()
+            .configureLogging(signalR.LogLevel.Warning)
+            .build();
 
-        loCommandHub.client.volumeChanged = function () {
-            $rootscope.$broadcast(EVENT_NAMES.commandHub.volumeChanged, arguments);
-        };
+        $.each(["volumeChanged", "inputSelectorChanged", "powerStateChanged", "muteStateChanged"], function (pnIndex, psName) {
+            loHubConnection.on(psName, function () {
+                $rootscope.$broadcast(EVENT_NAMES.commandHub[psName], arguments);
+            });
+        });
 
-        loCommandHub.client.inputSelectorChanged = function () {
-            $rootscope.$broadcast(EVENT_NAMES.commandHub.inputSelectorChanged, arguments);
-        };
-
-        loCommandHub.client.powerStateChanged = function () {
-            $rootscope.$broadcast(EVENT_NAMES.commandHub.powerStateChanged, arguments);
-        };
-
-        loCommandHub.client.muteStateChanged = function () {
-            $rootscope.$broadcast(EVENT_NAMES.commandHub.muteStateChanged, arguments);
-        };
-
-        var loPromise = $.connection.hub.start();
-        return loPromise;
+        loHubConnection.start().catch(function (error) {
+            console.error("SignalR: " + error);
+        });
     };
-
     var loCreateSlider = function (psIdSelector) {
         var loNewScrollElement = $('#' + psIdSelector).jScrollPane({
             verticalDragMaxHeight: 36,

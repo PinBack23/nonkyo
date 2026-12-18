@@ -69,7 +69,14 @@ namespace NOnkyo.WpfGui.ViewModels
 
         private void StartServer()
         {
-            ContainerAccessor.Container.Resolve<IRESTServer>().StartServer(this.mbStartOnlyLocal, Int32.Parse(this.mnPort));
+            try
+            {
+                ContainerAccessor.Container.Resolve<IRESTServer>().StartServer(this.mbStartOnlyLocal, Int32.Parse(this.mnPort));
+            }
+            catch (Exception exp)
+            {
+                System.Windows.MessageBox.Show("Cannot start server: {0}".FormatWith(exp.Message), "REST-Server");
+            }
             this.OnPropertyChanged(() => this.ServerUrl);
             this.OnPropertyChanged(() => this.IsServerUrlSet);
             this.moStopServerCommand.RaiseCanExecuteChanged();

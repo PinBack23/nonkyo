@@ -45,7 +45,7 @@ namespace NOnkyo.WpfGui.Views
             {
                 if (e.Uri.AbsoluteUri.IsNotEmpty())
                 {
-                    Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri));
+                    Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
                 }
                 e.Handled = true;
             }

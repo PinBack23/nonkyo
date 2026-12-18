@@ -34,6 +34,10 @@ namespace NOnkyo.ISCP.Command
 {
     public class NetJacketArt : CommandBase
     {
+        public static readonly NetJacketArt State = new NetJacketArt()
+        {
+            CommandMessage = "NJAREQ"
+        };
 
         #region Attributes
 
@@ -54,8 +58,28 @@ namespace NOnkyo.ISCP.Command
 
         public bool IsReady { get; private set; }
 
+        /// <summary>
+        /// Adresse des Bildes, wenn der Receiver statt der Bilddaten nur einen Link sendet (NJALINK)
+        /// </summary>
+        public string ImageUrl { get; private set; }
+
         public override bool Match(string psStatusMessage)
         {
+            var loLinkMatch = Regex.Match(psStatusMessage, @"!1NJA2-(https?://[^\s\x1a]+)");
+            if (loLinkMatch.Success)
+            {
+                this.Clear();
+                this.ImageUrl = loLinkMatch.Groups[1].Value;
+                return true;
+            }
+
+            //Kein Bild vorhanden
+            if (psStatusMessage.StartsWith("!1NJAn-"))
+            {
+                this.Clear();
+                return true;
+            }
+
             var loMatch = Regex.Match(psStatusMessage, @"!1NJA(\d)(\d)(.*)");
             if (loMatch.Success)
             {
@@ -63,6 +87,7 @@ namespace NOnkyo.ISCP.Command
                 switch (loMatch.Groups[2].Value)
                 {
                     case "0": //Start
+                        this.ImageUrl = null;
                         this.IsBMP = loMatch.Groups[1].Value == "0";
                         this.moImageBytes = new List<byte>();
                         this.IsReady = false;
@@ -92,6 +117,7 @@ namespace NOnkyo.ISCP.Command
         public void Clear()
         {
             this.Album = null;
+            this.ImageUrl = null;
             this.IsBMP = this.IsReady = false;
         }
     }

@@ -98,13 +98,6 @@ namespace NOnkyo.ISCP
 
         #endregion
 
-        public DeviceSearch()
-        {
-            this.Timeout = TimeSpan.FromSeconds(1d);
-        }
-
-        public TimeSpan Timeout { get; set; }
-
         public List<Device> Discover()
         {
             return this.Discover(60128);
@@ -140,11 +133,11 @@ namespace NOnkyo.ISCP
                     }
                     catch (Exception exp)
                     {
-                        Logger.Log(NLog.LogLevel.Error, "Broadcast failed", exp);
+                        Logger.Log(NLog.LogLevel.Error, exp, "Broadcast failed");
                     }
                 }
 
-                System.Threading.Thread.Sleep(Convert .ToInt32(this.Timeout.TotalMilliseconds));
+                System.Threading.Thread.Sleep(1000);
 
                 while (loSendUdp.Available > 0)
                 {
@@ -165,7 +158,7 @@ namespace NOnkyo.ISCP
             }
             catch (Exception exp)
             {
-                Logger.Log(NLog.LogLevel.Error, "Discover Device", exp);
+                Logger.Log(NLog.LogLevel.Error, exp, "Discover Device");
             }
             finally
             {

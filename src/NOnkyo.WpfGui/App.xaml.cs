@@ -29,8 +29,7 @@ using System.Data;
 using System.Linq;
 using System.Windows;
 using NOnkyo.ISCP;
-using LightCore;
-using LightCore.Lifecycle;
+using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
 namespace NOnkyo.WpfGui
@@ -67,14 +66,14 @@ namespace NOnkyo.WpfGui
         private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             Exception loExp = e.ExceptionObject as Exception;
-            Logger.Log(NLog.LogLevel.Fatal, "Unhandled Exception detected", loExp);
+            Logger.Log(NLog.LogLevel.Fatal, loExp, "Unhandled Exception detected");
             MessageBox.Show("{0}{1}Shutdown Application!".FormatWith(loExp.Message, Environment.NewLine), "Unhandled Exception detected");
             //Application.Current.Shutdown();
         }
 
         private void Application_DispatcherUnhandledException(object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
         {
-            Logger.Log(NLog.LogLevel.Fatal, "Unhandled Exception detected", e.Exception);
+            Logger.Log(NLog.LogLevel.Fatal, e.Exception, "Unhandled Exception detected");
             MessageBox.Show("{0}{1}Shutdown Application!".FormatWith(e.Exception.Message, Environment.NewLine), "Unhandled Exception detected");
             e.Handled = false;
             e.Dispatcher.InvokeShutdown();
@@ -82,34 +81,34 @@ namespace NOnkyo.WpfGui
 
         private void Register()
         {
-            var loBuilder = new ContainerBuilder();
+            var loBuilder = new ServiceCollection();
 
             //Init DeviceSearch
-            loBuilder.Register<IDeviceSearch, DeviceSearch>();
+            loBuilder.AddTransient<IDeviceSearch, DeviceSearch>();
 
             //Init Connection
-            loBuilder.Register<IConnection, Connection>().ControlledBy<SingletonLifecycle>();
+            loBuilder.AddSingleton<IConnection, Connection>();
 
             //Init REST-Server
-            loBuilder.Register(typeof(IRESTServer), Type.GetType("NOnkyo.Web.RESTServer, NOnkyo.Web")).ControlledBy<SingletonLifecycle>();
+            loBuilder.AddSingleton<IRESTServer, NOnkyo.Web.RESTServer>();
 
-            ContainerAccessor.Container = loBuilder.Build();
+            ContainerAccessor.Container = loBuilder.BuildServiceProvider();
         }
 
         private void RegisterFake()
         {
-            var loBuilder = new ContainerBuilder();
+            var loBuilder = new ServiceCollection();
 
             //Init DeviceSearch
-            loBuilder.Register<IDeviceSearch, Fake.DeviceSearch>();
+            loBuilder.AddTransient<IDeviceSearch, Fake.DeviceSearch>();
 
             //Init Connection
-            loBuilder.Register<IConnection, Fake.Connection>().ControlledBy<SingletonLifecycle>();
+            loBuilder.AddSingleton<IConnection, Fake.Connection>();
 
             //Init REST-Server
-            loBuilder.Register(typeof(IRESTServer), Type.GetType("NOnkyo.Web.RESTServer, NOnkyo.Web")).ControlledBy<SingletonLifecycle>();
+            loBuilder.AddSingleton<IRESTServer, NOnkyo.Web.RESTServer>();
 
-            ContainerAccessor.Container = loBuilder.Build();
+            ContainerAccessor.Container = loBuilder.BuildServiceProvider();
         }
 
     }
