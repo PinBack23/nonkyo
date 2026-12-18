@@ -1,6 +1,11 @@
 Release notes
 
 #################################
+version 0.15
+#################################
+- changed: Migrate NOnkyo.WpfGui to .NET 10
+- changed: Load album art via the link sent by the receiver
+#################################
 version 0.14
 #################################
 - changed: new icons for NOnkyo
